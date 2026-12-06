@@ -11,3 +11,4 @@ build-dir = "book"
 [output.html]
 default-theme = "navy"
 git-repository-url = "https://github.com/ProgramerXYZ/indexter-doc-decisions-"
+site-url = "/indexter-doc-decisions-/engineering-decisions/"
