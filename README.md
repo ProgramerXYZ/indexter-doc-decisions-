@@ -1,38 +1,20 @@
 # Indexter Documentation
 
-This repository contains **two separate mdBooks** with different audiences and purposes.
+This repository contains two independent mdBooks:
 
-## 1. Engineering Decisions Book — `decisions-book/`
-
-For maintainers and contributors. It records why Indexter is designed the way it is:
-- accepted and superseded decisions
-- rejected alternatives
-- architecture choices
-- debugging investigations
-- performance experiments
-- unresolved engineering questions
-
-## 2. Beginner's Feature Guide — `user-guide/`
-
-For people who are new to Indexter. It explains what Indexter features do and how to use them:
-- plain-language feature explanations
-- command usage and examples
-- setup and first steps
-- common workflows
-- troubleshooting
-
-The beginner's guide must describe only features that are actually available. Planned or unfinished features must be clearly labelled.
+- **Engineering Decisions Book** (`decisions-book/`): architecture decisions, engineering investigations, experiments, and unresolved questions for maintainers and contributors.
+- **Beginner's Feature Guide** (`user-guide/`): beginner-friendly explanations of verified user-facing features, commands, tutorials, and troubleshooting.
 
 ## Build either book
 
-Install mdBook, then run the following from the relevant directory:
+Install [mdBook](https://rust-lang.github.io/mdBook/), then run from the desired book directory:
 
 ```sh
 mdbook serve --open
 ```
 
-Or build a static site:
+Use `mdbook build` to generate static HTML.
 
-```sh
-mdbook build
-```
+## Documentation standard
+
+Do not describe a discussed or planned feature as implemented. Verify behavior against the current Indexter source and label unverified or planned functionality clearly.
