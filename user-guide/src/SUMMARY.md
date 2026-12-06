@@ -11,7 +11,7 @@
 
 - [Commands](commands.md)
   - [init](commands/init.md)
-  - [index](commands/index.md)
+  - [index](commands/index-files.md)
   - [search](commands/search.md)
   - [find](commands/find.md)
 
