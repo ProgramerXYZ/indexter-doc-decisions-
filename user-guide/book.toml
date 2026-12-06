@@ -1,0 +1,14 @@
+[book]
+title = "Indexter — Beginner's Feature Guide"
+authors = ["Indexter contributors"]
+language = "en"
+multilingual = false
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/ProgramerXYZ/Indexter"
