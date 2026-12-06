@@ -1,0 +1,94 @@
+name: Publish documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "decisions-book/**"
+      - "user-guide/**"
+      - ".github/workflows/publish-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: latest
+
+      - name: Build engineering decisions book
+        run: mdbook build decisions-book
+
+      - name: Build beginner's feature guide
+        run: mdbook build user-guide
+
+      - name: Assemble GitHub Pages site
+        shell: bash
+        run: |
+          mkdir -p public/engineering-decisions public/beginners-guide
+          cp -a decisions-book/book/. public/engineering-decisions/
+          cp -a user-guide/book/. public/beginners-guide/
+          cat > public/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Indexter Documentation</title>
+            <style>
+              body { font: 16px/1.6 system-ui, sans-serif; max-width: 760px; margin: 12vh auto; padding: 0 24px; color: #20242c; }
+              h1 { font-size: 2.4rem; }
+              .books { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+              a { display: block; padding: 24px; border: 1px solid #d8dce3; border-radius: 12px; color: inherit; text-decoration: none; }
+              a:hover { border-color: #64748b; background: #f8fafc; }
+              h2 { margin-top: 0; }
+            </style>
+          </head>
+          <body>
+            <h1>Indexter Documentation</h1>
+            <p>Choose the documentation you need.</p>
+            <div class="books">
+              <a href="./engineering-decisions/">
+                <h2>Engineering Decisions</h2>
+                <p>Architecture decisions, investigations, experiments, and open questions for maintainers.</p>
+              </a>
+              <a href="./beginners-guide/">
+                <h2>Beginner's Feature Guide</h2>
+                <p>Getting started, commands, concepts, tutorials, and troubleshooting.</p>
+              </a>
+            </div>
+          </body>
+          </html>
+          EOF
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
