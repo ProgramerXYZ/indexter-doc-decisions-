@@ -2,8 +2,8 @@
 title = "Indexter — Engineering Decisions"
 authors = ["Indexter contributors"]
 language = "en"
-multilingual = false
 src = "src"
+description = "Architecture decisions, engineering investigations, experiments, and unresolved questions for Indexter."
 
 [build]
 build-dir = "book"
