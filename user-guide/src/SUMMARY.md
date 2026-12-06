@@ -1,27 +1,26 @@
-# Indexter Beginner's Guide
+# Indexter: A Beginner's Guide
 
 [Title Page](title-page.md)
-[Introduction](intro.md)
+[Introduction](introduction.md)
 
-- [Getting started](getting-started/index.md)
-  - [What is Indexter?](what-is-indexter.md)
-  - [Getting started](getting-started.md)
+- [Getting Started](getting-started.md)
+  - [What Is Indexter?](what-is-indexter.md)
   - [Installation](getting-started/installation.md)
-  - [First run](getting-started/first-run.md)
+  - [First Run](getting-started/first-run.md)
   - [Configuration](getting-started/configuration.md)
 
-- [Commands](commands/index.md)
-  - [init](features/init.md)
-  - [index](features/indexing.md)
-  - [search](features/search.md)
-  - [find](features/find.md)
+- [Commands](commands.md)
+  - [init](commands/init.md)
+  - [index](commands/index.md)
+  - [search](commands/search.md)
+  - [find](commands/find.md)
 
-- [Core concepts](concepts/index.md)
+- [Concepts](concepts.md)
   - [Indexing](concepts/indexing.md)
-  - [The local database](concepts/database.md)
+  - [The Local Database](concepts/local-database.md)
 
-- [Tutorials](tutorials/index.md)
+- [Tutorials](tutorials.md)
 
-- [Appendix](appendix/index.md)
+- [Appendix](appendix.md)
   - [Troubleshooting](troubleshooting.md)
-  - [Feature availability](feature-status.md)
+  - [Feature Availability](feature-status.md)
