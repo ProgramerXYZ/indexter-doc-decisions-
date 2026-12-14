@@ -9,7 +9,8 @@ description = "A beginner-friendly guide to Indexter commands, features, tutoria
 build-dir = "book"
 
 [output.html]
-default-theme = "light"
-preferred-dark-theme = "navy"
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["theme/indexter.css"]
 git-repository-url = "https://github.com/ProgramerXYZ/Indexter"
 site-url = "/indexter-doc-decisions-/beginners-guide/"

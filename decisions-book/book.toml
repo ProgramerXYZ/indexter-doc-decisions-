@@ -9,6 +9,8 @@ description = "Architecture decisions, engineering investigations, experiments, 
 build-dir = "book"
 
 [output.html]
-default-theme = "navy"
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["theme/indexter.css"]
 git-repository-url = "https://github.com/ProgramerXYZ/indexter-doc-decisions-"
 site-url = "/indexter-doc-decisions-/engineering-decisions/"
