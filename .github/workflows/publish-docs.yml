@@ -46,6 +46,8 @@ jobs:
         run: |
           mkdir -p public/engineering-decisions public/beginners-guide
           cp homepage/index.html public/index.html
+          mkdir -p public/assets
+          cp -a homepage/assets/. public/assets/
           cp -a decisions-book/book/. public/engineering-decisions/
           cp -a user-guide/book/. public/beginners-guide/
 
